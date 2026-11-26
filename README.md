@@ -1,24 +1,55 @@
-# WiiUDownloader (WinUI 3 fork)
+<h1 align="center">WiiUDownloader Native Debloated</h1>
 
-Fork of [Xpl0itU/WiiUDownloader](https://github.com/Xpl0itU/WiiUDownloader) for Windows:
+<p align="center">
+  A Windows-native, nag-free fork of <a href="https://github.com/Xpl0itU/WiiUDownloader">Xpl0itU/WiiUDownloader</a>.<br>
+  Same download engine, new WinUI 3 interface.
+</p>
 
-- The GTK4 interface is replaced by a WinUI 3 one (Mica, native Windows 11 controls).
-- The donation banner, the post-download donation prompt and the Ko-fi request at startup are gone.
-- Windows only. For Linux and macOS use the original project.
+<p align="center">
+  <a href="https://github.com/LuisFellp/WiiUDownloaderNativeDebloated/releases/latest"><b>Download the latest release</b></a>
+</p>
 
-![Main window](screenshots/main-window.png)
+![Main window with two titles in the queue](screenshots/main-window.png)
 
-## Layout
+## What changed
+
+- **WinUI 3 interface** instead of GTK4: Mica, native Windows 11 controls, dark and light themes.
+- **No donation prompts:** the bottom banner and the "you just grabbed $80+ of games" message are gone.
+- **No Ko-fi request at startup:** the original fetched the supporter count every time it opened.
+- **Windows only.** For Linux or macOS, use the [original project](https://github.com/Xpl0itU/WiiUDownloader).
+
+## Features
+
+- Browse and search games, updates, DLC and demos, filtered by region
+- Download queue with sizes, per-title version selection and pause / cancel
+- Suggestions for related game, update and DLC entries
+- Download specific files from a title
+- Decrypt after downloading, or decrypt existing folders
+- Generate a fake ticket and certificate from a TMD
+
+Not ported from the original: the first-run setup assistant.
+
+## Install
+
+1. Download `WiiUDownloader-Windows.zip` from the [releases page](https://github.com/LuisFellp/WiiUDownloaderNativeDebloated/releases/latest).
+2. Extract the whole zip to a folder.
+3. Run `WiiUDownloader.exe`.
+
+Needs 64-bit Windows 10 (1809) or later. Mica needs Windows 11. .NET and the Windows App SDK are bundled.
+
+Coming from the original app? Settings and queue are read from the same place, `%APPDATA%\WiiUDownloader`.
+
+## Status
+
+This interface is new. Browsing, queue actions, size lookup, settings, the file picker and error reporting have been exercised. A complete title download, decryption, pause / cancel and ticket generation have **not** yet been verified in this fork. Please [open an issue](https://github.com/LuisFellp/WiiUDownloaderNativeDebloated/issues) if something breaks, and report it here, not upstream.
+
+## How it is put together
 
 | Path | Contents |
 |---|---|
 | `*.go`, `internal/` | Download and decryption library, unchanged from upstream |
-| `cmd/backend/` | Process that exposes the library as line-delimited JSON over stdin/stdout |
-| `app/` | WinUI 3 front end (C#) |
-
-Settings and the queue stay in `%APPDATA%\WiiUDownloader`, in the same format as the original.
-
-Not ported from the original: the first-run setup assistant.
+| `cmd/backend/` | Process exposing the library as line-delimited JSON over stdin/stdout |
+| `app/` | WinUI 3 front end in C# |
 
 ## Build
 
@@ -29,6 +60,10 @@ Needs Go and the .NET 10 SDK.
 ./dist/WiiUDownloader.exe
 ```
 
-## License
+The title database is fetched on the first build.
 
-GPLv3, same as the original. Copyright 2022-2026 Xpl0itU for the original code.
+## Credits and license
+
+The original app and download engine are by [Xpl0itU](https://github.com/Xpl0itU) and contributors. This fork is licensed under the [GNU GPL v3](LICENSE), same as the original. It is not affiliated with or endorsed by the original author or Nintendo.
+
+Download only titles you have the right to use.

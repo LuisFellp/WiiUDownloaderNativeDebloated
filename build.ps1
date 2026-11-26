@@ -20,4 +20,6 @@ if ($LASTEXITCODE) { throw 'backend build failed' }
 dotnet publish app\WiiUDownloader.csproj -c Release -p:Platform=x64 --self-contained -o dist
 if ($LASTEXITCODE) { throw 'app build failed' }
 
+Copy-Item LICENSE, README.md dist
+
 Write-Host "Done: $PSScriptRoot\dist\WiiUDownloader.exe"
