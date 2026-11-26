@@ -1,3 +1,5 @@
+> **Fork:** debloated build of [Xpl0itU/WiiUDownloader](https://github.com/Xpl0itU/WiiUDownloader) with the donation banner, the post-download donation prompt and the Ko-fi request at startup removed. Licensed under GPLv3, same as the original.
+
 <p align="center">
   <img src="data/WiiUDownloader.png" alt="WiiUDownloader logo" width="128" height="128">
 </p>
@@ -14,7 +16,6 @@
   <a href="https://github.com/Xpl0itU/WiiUDownloader/blob/main/LICENSE"><img src="https://img.shields.io/github/license/Xpl0itU/WiiUDownloader" alt="License: GPLv3"></a>
   <img src="https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-blue" alt="Platforms: Windows, macOS, Linux">
   <a href="https://github.com/Xpl0itU/WiiUDownloader/stargazers"><img src="https://img.shields.io/github/stars/Xpl0itU/WiiUDownloader" alt="GitHub stars"></a>
-  <a href="https://ko-fi.com/L3L5JUPXR"><img src="https://img.shields.io/badge/Ko--fi-Support%20me-ff5e5b?logo=ko-fi&logoColor=white" alt="Support me on Ko-fi"></a>
 </p>
 
 ---

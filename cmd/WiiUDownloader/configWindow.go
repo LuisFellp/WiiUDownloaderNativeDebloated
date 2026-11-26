@@ -112,12 +112,6 @@ func NewConfigWindow(config *Config) (*ConfigWindow, error) {
 	setTooltip(darkModeRow, composeAccessibleText("Dark mode", "Enable dark theme for the interface.", ". "))
 	interfaceGroup.Add(darkModeRow)
 
-	showDonationBarRow := adw.NewSwitchRow()
-	showDonationBarRow.SetTitle("Show donation banner")
-	showDonationBarRow.SetActive(config.ShowDonationBar)
-	setTooltip(showDonationBarRow, composeAccessibleText("Show donation banner", "Show a small banner at the bottom to support the project.", ". "))
-	interfaceGroup.Add(showDonationBarRow)
-
 	getSizeOnQueueRow := adw.NewSwitchRow()
 	getSizeOnQueueRow.SetTitle("Fetch game size when adding to queue")
 	getSizeOnQueueRow.SetActive(config.GetSizeOnQueue)
@@ -167,7 +161,6 @@ func NewConfigWindow(config *Config) (*ConfigWindow, error) {
 			rememberPathRow.Active() != config.RememberLastPath ||
 			continueOnErrorRow.Active() != config.ContinueOnError ||
 			suggestRelatedRow.Active() != config.SuggestRelatedContent ||
-			showDonationBarRow.Active() != config.ShowDonationBar ||
 			getSizeOnQueueRow.Active() != config.GetSizeOnQueue ||
 			darkModeRow.Active() != config.DarkMode
 	}
@@ -184,7 +177,6 @@ func NewConfigWindow(config *Config) (*ConfigWindow, error) {
 		config.RememberLastPath = rememberPathRow.Active()
 		config.ContinueOnError = continueOnErrorRow.Active()
 		config.SuggestRelatedContent = suggestRelatedRow.Active()
-		config.ShowDonationBar = showDonationBarRow.Active()
 		config.GetSizeOnQueue = getSizeOnQueueRow.Active()
 		config.DecryptOutputPath = decryptPathRow.Text()
 

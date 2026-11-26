@@ -177,7 +177,6 @@ func runUIBench() int {
 	fmt.Println("File picker benchmark (BotW-sized tree)")
 
 	config := getDefaultConfig()
-	config.ShowDonationBar = false
 	config.SuggestRelatedContent = false
 	mw := NewMainWindow(buildHTTPClient(), config)
 	mw.BuildUI()

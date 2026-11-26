@@ -48,7 +48,6 @@ const (
 	SEARCH_DEBOUNCE_DELAY         = 200 * time.Millisecond
 	PARSE_UINT_BASE_16            = 16
 	PARSE_UINT_BITS_64            = 64
-	DONATION_BAR_SPACING          = 20
 	QUEUE_ROW_MAX_HEIGHT          = 44
 	QUEUE_SMOKE_SIZE_BYTES        = 1234567
 	RELATED_DIALOG_WIDTH          = 620
@@ -117,12 +116,6 @@ type MainWindow struct {
 	toolbar               *gtk.Box
 	categoryBox           *gtk.Box
 	bottomBar             *gtk.Box
-	donationBar           *gtk.Box
-	donationLabel         *gtk.Label
-	donationSubLabel      *gtk.Label
-	supporterLabels       []*gtk.Label
-	supporterCount        int
-	showDonationBar       bool
 	sizeFetchSemaphore    chan struct{}
 }
 
@@ -161,7 +154,6 @@ func NewMainWindow(client *http.Client, config *Config) *MainWindow {
 		currentRegion:      wiiudownloader.MCP_REGION_EUROPE | wiiudownloader.MCP_REGION_JAPAN | wiiudownloader.MCP_REGION_USA,
 		lastSearchText:     "",
 		client:             client,
-		supporterCount:     fallbackSupporterCount,
 		sizeFetchSemaphore: make(chan struct{}, MAX_CONCURRENT_SIZE_FETCHES),
 	}
 
@@ -174,9 +166,6 @@ func NewMainWindow(client *http.Client, config *Config) *MainWindow {
 	searchEntry.ConnectChanged(mainWindow.onSearchEntryChanged)
 
 	mainWindow.queuePane.SetDownloadCallback(mainWindow.onDownloadQueueButtonClicked)
-
-	// Best effort; on failure the manually-set fallback count stays.
-	go mainWindow.refreshSupporterCount()
 
 	return &mainWindow
 }
@@ -206,7 +195,6 @@ func (mw *MainWindow) applyConfig(config *Config) {
 	mw.applyDownloadOptionState(config.DecryptContents, config.DeleteEncryptedContents)
 	mw.suggestRelatedContent = config.SuggestRelatedContent
 	mw.applyRegionSelection(config.SelectedRegion)
-	mw.setDonationBarVisible(config.ShowDonationBar)
 }
 
 func (mw *MainWindow) BuildUI() {
@@ -450,13 +438,6 @@ func (mw *MainWindow) BuildUI() {
 
 	bottomhBox.Append(regionBox)
 	mw.syncRegionCheckboxes()
-
-	// GtkBox lays out in append order, so appending first keeps the donation bar
-	// above the action bar.
-	mw.setupDonationBar()
-	if mw.donationBar != nil {
-		mainvBox.Append(mw.donationBar)
-	}
 
 	mainvBox.Append(bottomhBox)
 
@@ -783,36 +764,6 @@ func (mw *MainWindow) showSuccessDialog(count int, downloadPath string, decryptO
 			openURL(downloadPath)
 		})
 		contentArea.Append(openBtn)
-	}
-
-	if mw.showDonationBar {
-		donationBox := gtk.NewBox(gtk.OrientationVertical, 8)
-		donationBox.AddCSSClass("donation-highlight")
-		donationBox.SetMarginStart(12)
-		donationBox.SetMarginEnd(12)
-		donationBox.SetMarginBottom(12)
-		donationBox.SetMarginTop(6)
-
-		nudgeLabel := gtk.NewLabel("")
-		// rough retail value per item; Wii U games typically sell for $40+
-		retailValue := count * 40
-		nudgeLabel.SetMarkup(fmt.Sprintf("<span size='medium'><b>You just grabbed $%d+ of games for free.</b> A coffee is a fraction of that.</span>", retailValue))
-		nudgeLabel.SetWrap(true)
-		nudgeLabel.SetWrapMode(pango.WrapWord)
-		nudgeLabel.SetXAlign(0.5)
-		nudgeLabel.SetJustify(gtk.JustifyCenter)
-		donationBox.Append(nudgeLabel)
-
-		if kofiBtn := newKofiButton(); kofiBtn != nil {
-			kofiBtn.SetHAlign(gtk.AlignCenter)
-			donationBox.Append(kofiBtn)
-		}
-
-		if supporterSmall := mw.newSupporterLabel(); supporterSmall != nil {
-			donationBox.Append(supporterSmall)
-		}
-
-		contentArea.Append(donationBox)
 	}
 
 	dialog.AddButton("Close", nil)

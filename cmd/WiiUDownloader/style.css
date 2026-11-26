@@ -45,45 +45,6 @@ button.category-toggle:active {
 }
 /* AdwPreferencesRow already ships libadwaita's typography; the old
    hand-laid grid made every label bold and oversized. */
-/* Warm tint and ko-fi orange so the ask is hard to miss in any theme. */
-.gratitude-footer {
-	border-top: 2px solid #ff813f;
-	background: alpha(#ff813f, 0.10);
-	padding: 18px 22px;
-	font-size: 1.1em;
-}
-.gratitude-subline {
-	font-size: 1em;
-	margin-top: 2px;
-}
-button.kofi-btn {
-	background-image: none;
-	background-color: #ff813f;
-	color: #ffffff;
-	font-weight: bold;
-	border-radius: 8px;
-	padding: 6px 16px;
-	font-size: 1.1em;
-	transition: all 0.2s ease-in-out;
-}
-button.kofi-btn:hover {
-	background-image: none;
-	background-color: #ff9359;
-}
-.kofi-btn {
-	box-shadow: 0 1px 2px rgba(0,0,0,0.12);
-}
-.supporter-count {
-	font-size: 0.9em;
-	color: @theme_unfocused_fg_color;
-	margin-top: 2px;
-}
-.donation-highlight {
-	border-top: 2px solid #00a2ed;
-	background: shade(@theme_bg_color, 0.96);
-	padding: 16px;
-	font-size: 1.2em;
-}
 .total-size-label {
 	font-weight: bold;
 	font-size: 1.1em;

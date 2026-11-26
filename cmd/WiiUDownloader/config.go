@@ -22,7 +22,6 @@ type Config struct {
 	DidInitialSetup         bool   `json:"didInitialSetup"`
 	LastSelectedPath        string `json:"lastSelectedPath"`
 	RememberLastPath        bool   `json:"rememberLastPath"`
-	ShowDonationBar         bool   `json:"showDonationBar"`
 	GetSizeOnQueue          bool   `json:"getSizeOnQueue"`
 	saveConfigCallback      func()
 	saveMutex               *sync.Mutex
@@ -50,7 +49,6 @@ func getDefaultConfig() *Config {
 		SelectedRegion:          wiiudownloader.MCP_REGION_EUROPE | wiiudownloader.MCP_REGION_USA | wiiudownloader.MCP_REGION_JAPAN,
 		DidInitialSetup:         false,
 		RememberLastPath:        false,
-		ShowDonationBar:         true,
 		GetSizeOnQueue:          true,
 		saveConfigCallback:      nil,
 		saveMutex:               &sync.Mutex{},

@@ -316,7 +316,6 @@ func runUIStress() int {
 	fmt.Printf("UI stress run: seed %d, %d steps per family\n", seed, steps)
 
 	cfg := getDefaultConfig()
-	cfg.ShowDonationBar = true
 	cfg.SuggestRelatedContent = false
 	cfg.GetSizeOnQueue = false
 

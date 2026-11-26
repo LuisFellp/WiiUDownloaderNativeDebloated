@@ -237,9 +237,6 @@ func showMainWindow(app *gtk.Application, win *MainWindow) {
 	app.AddWindow(win.window)
 	if win.window != nil {
 		fitWindowToMonitorBeforeShow(win.window)
-		if !win.showDonationBar {
-			win.setDonationBarVisible(false)
-		}
 		fitWindowToMonitor(win.window)
 		watchFirstFrames(win.window)
 		win.PostShowInit()

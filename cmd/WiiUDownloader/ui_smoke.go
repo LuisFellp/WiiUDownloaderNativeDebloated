@@ -507,12 +507,6 @@ func uiSmokeCheckLayout(s *uiSmoke, mw *MainWindow, size string) {
 		gtk.BaseWidget(mw.menuButton).Mapped() && mw.menuButton.Width() > 0
 	s.check(visible, "%s: pills, search and menu button are all on screen", size)
 
-	if mw.donationBar != nil && mw.bottomBar != nil {
-		_, barY, okBar := uiSmokeWidgetPoint(mw.donationBar, mw.window)
-		_, actionY, okAction := uiSmokeWidgetPoint(mw.bottomBar, mw.window)
-		s.check(okBar && okAction && barY < actionY, "%s: donation bar stays above the action bar (%.0f < %.0f)", size, barY, actionY)
-	}
-
 	// The queue pane holds the queue and download controls plus the run bar, so it
 	// has to survive every window size instead of being dropped at a breakpoint.
 	s.check(gtk.BaseWidget(mw.queuePane.container).Visible() && gtk.BaseWidget(mw.queuePane.container).Mapped(),
@@ -772,7 +766,6 @@ func runUISmoke() int {
 	fmt.Println("UI smoke run")
 
 	cfg := getDefaultConfig()
-	cfg.ShowDonationBar = true
 	cfg.SuggestRelatedContent = false
 	cfg.GetSizeOnQueue = false
 
@@ -922,53 +915,10 @@ func runUISmoke() int {
 	// --- category switcher is a linked segmented group ---
 	s.check(mw.categoryButtons[0].Parent() != nil && uiSmokeHasClass(mw.categoryButtons[0].Parent(), "linked"), "category buttons form a linked group")
 
-	// --- donation bar sits above the region/action bar, as in GTK3 ---
-	donationIdx, actionIdx := -1, -1
-	paned, _ := mw.toolbarView.Content().(*gtk.Paned)
-	s.check(paned != nil, "the nav bar's content is the paned layout")
-	if paned != nil {
-		if mainBox, ok := paned.EndChild().(*gtk.Box); ok {
-			for i, child := range uiSmokeChildren(mainBox) {
-				if w, ok := child.(*gtk.Box); ok {
-					switch {
-					case w.HasCSSClass("bottom-bar"):
-						actionIdx = i
-					case w.HasCSSClass("gratitude-footer"):
-						donationIdx = i
-					}
-				}
-			}
-		}
-	}
-	s.check(donationIdx >= 0 && actionIdx >= 0 && donationIdx < actionIdx,
-		"donation bar (%d) sits above the region/action bar (%d)", donationIdx, actionIdx)
-
 	// The bottom bar must span the content area rather than reading as a floating
 	// card whose fill stops where its children stop.
 	s.check(mw.bottomBar != nil && uiSmokeHasClass(mw.bottomBar, "bottom-bar"),
 		"bottom bar is a plain box we style ourselves, not a GtkActionBar")
-	// Both are direct children of the same box, so they must fill the same width;
-	// a bar narrower than its sibling is the "background cuts off" symptom.
-	if mw.bottomBar != nil && mw.donationBar != nil {
-		barWidth, footerWidth := mw.bottomBar.Width(), mw.donationBar.Width()
-		s.check(barWidth > 0 && barWidth >= footerWidth-1,
-			"bottom bar background spans the content area (%d vs footer %d)", barWidth, footerWidth)
-	}
-
-	// --- footer copy is two stacked labels, not one wrapped blob ---
-	s.check(mw.donationBar.Spacing() == DONATION_BAR_SPACING, "footer gives the copy room beside the button (%d)", mw.donationBar.Spacing())
-	textBox, ok := uiSmokeChildren(mw.donationBar)[0].(*gtk.Box)
-	s.check(ok, "footer starts with a copy block")
-	s.check(ok && uiSmokeLabelCount(textBox) == 2, "footer splits headline and subline into separate labels")
-	s.check(mw.donationSubLabel != nil && mw.donationSubLabel.Text() != "", "footer subline carries the call to action")
-	s.check(strings.Contains(mw.donationLabel.Text(), "Games worth $40+ are free here"), "footer headline keeps its copy (%q)", mw.donationLabel.Text())
-	s.check(strings.Contains(mw.donationSubLabel.Text(), "A coffee keeps them coming"), "footer subline keeps its copy (%q)", mw.donationSubLabel.Text())
-
-	mw.setDonationBarVisible(false)
-	s.check(!mw.donationBar.Visible(), "donation bar hides")
-	mw.setDonationBarVisible(true)
-	s.check(mw.donationBar.Visible(), "donation bar shows")
-
 	// --- the same invariants must hold at every window size ---
 	for _, size := range []struct{ w, h int }{{1024, 600}, {1600, 900}, {1280, 720}, {COMPACT_WINDOW_BREAKPOINT, 600}, {COMPACT_WINDOW_BREAKPOINT + 1, 600}, {900, 500}, {880, 600}, {MIN_WINDOW_WIDTH, MIN_WINDOW_HEIGHT}, {MIN_WINDOW_WIDTH, 700}} {
 		mw.window.SetDefaultSize(size.w, size.h)

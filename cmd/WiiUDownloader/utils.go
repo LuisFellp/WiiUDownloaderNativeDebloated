@@ -111,7 +111,6 @@ func ShowErrorDialog(window *gtk.Window, err error) {
 
 const (
 	queueDownloadIcon = "folder-download-symbolic"
-	supportMeIcon     = "starred-symbolic"
 )
 
 //go:embed style.css
