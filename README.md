@@ -43,7 +43,7 @@ Coming from the original app? Settings and queue are read from the same place, `
 
 ## Status
 
-This interface is new. Browsing, queue actions, size lookup, settings, the file picker and error reporting have been exercised. A complete title download, decryption, pause / cancel and ticket generation have **not** yet been verified in this fork. Please [open an issue](https://github.com/LuisFellp/WiiUDownloaderNativeDebloated/issues) if something breaks, and report it here, not upstream.
+Title downloads and cancelling are confirmed working. Pause / resume, decryption and ticket generation have seen less testing. Please [open an issue](https://github.com/LuisFellp/WiiUDownloaderNativeDebloated/issues) if something breaks, and report it here, not upstream.
 
 ## How it is put together
 
