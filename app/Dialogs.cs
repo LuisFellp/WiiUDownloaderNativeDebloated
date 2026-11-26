@@ -272,7 +272,7 @@ public sealed partial class MainWindow
             Text("Version 3.2, WinUI 3 fork"),
             Text("Original app copyright 2022-2026 Xpl0itU. Licensed under the GNU GPL v3.", secondary: true),
             Link("Original project", "https://github.com/Xpl0itU/WiiUDownloader"),
-            Link("This fork", "https://github.com/LuisFellp/wiiudownloadernativedebloated"),
+            Link("This fork", "https://github.com/LuisFellp/WiiUDownloaderNativeDebloated"),
             Link("Usage guide", "https://xpl0itu.github.io/WiiUDownloaderDocs/docs/"))));
     }
 }
