@@ -24,14 +24,16 @@ jobs:
         run: |
           ./build.ps1
           Compress-Archive dist/* WiiUDownloader-Windows.zip
+          ./build.ps1 -Light
+          Compress-Archive dist-light/* WiiUDownloader-Windows-light.zip
       - uses: actions/upload-artifact@v7
         with:
           name: WiiUDownloader-Windows
-          path: WiiUDownloader-Windows.zip
+          path: WiiUDownloader-Windows*.zip
           if-no-files-found: error
       - name: Publish release
         if: startsWith(github.ref, 'refs/tags/')
         uses: ncipollo/release-action@v1
         with:
           allowUpdates: true
-          artifacts: WiiUDownloader-Windows.zip
+          artifacts: "WiiUDownloader-Windows*.zip"

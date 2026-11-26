@@ -29,6 +29,7 @@ release-fail/
 *.AppImage
 *.AppImage.zsync
 dist/
+dist-light/
 docs/
 
 # Test & cache

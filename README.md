@@ -37,6 +37,8 @@ Not ported from the original: the first-run setup assistant.
 
 Needs 64-bit Windows 10 (1809) or later. Mica needs Windows 11. .NET and the Windows App SDK are bundled.
 
+`WiiUDownloader-Windows-light.zip` is much smaller and bundles neither. It needs the [.NET 10 runtime](https://dotnet.microsoft.com/download/dotnet/10.0) and the [Windows App Runtime 2.7](https://learn.microsoft.com/windows/apps/windows-app-sdk/downloads) already installed.
+
 Coming from the original app? Settings and queue are read from the same place, `%APPDATA%\WiiUDownloader`.
 
 ## Status
