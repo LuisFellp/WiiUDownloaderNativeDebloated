@@ -45,3 +45,8 @@ app.log
 .bak2
 
 .smoke
+# WinUI app
+app/bin/
+app/obj/
+app/backend/
+!app/app.ico
